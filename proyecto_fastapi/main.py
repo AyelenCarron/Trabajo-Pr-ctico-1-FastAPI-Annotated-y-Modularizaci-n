@@ -8,5 +8,5 @@ app.include_router(usuarios.router) #incluimos el router de usuarios sin depende
 app.include_router(productos.router, dependencies=[Depends(verify_api_token)]) #incluimos el router de productos con la dependencia de verificación del token, lo que significa que todos los endpoints dentro de este router requerirán un token válido para acceder
 
 @app.get("/") #definimos un endpoint raíz para verificar que la API está funcionando correctamente
-async def root():# 
+async def root():
     return {"message": "Bienvenido a la API de FastAPI con autenticación global"}#  respondemos con un mensaje de bienvenida para confirmar que la API está funcionando correctamenteS

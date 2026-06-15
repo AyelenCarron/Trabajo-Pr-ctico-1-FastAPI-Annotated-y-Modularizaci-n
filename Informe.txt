@@ -1,0 +1,47 @@
+Informe de desarrollo.
+
+Creación de entorno virtual:
+
+Creamos la carpeta proyecto_fastapi, junto a los archivos (vacíos) main.py, dependencies.py la carpeta router con sus archivos usuarios.py y archivos.py 
+Abrimos la carpeta proyecto_fastapi en VSC y en la terminal ejecutamos:
+    python3 -m venv .venv   para crear el entorno virtual
+    source .venv/bin/activate, para activar el entorno 
+    pip install fastapi uvicorn pydantic, para instalar las dependencias.
+
+
+En el archivo dependencias creamos la función verify_api_token que recibe  un parámetro de consulta llamado token. 
+En caso de que el token no sea válido lanza una excepción http con un código de estado 401 y un mensaje que detalla el token es inválido. 
+
+En el archivo de usuarios, creamos un router para los endpoint relacionados con los usuarios con el prefijo "/users" y la etiqueta usuario. 
+Luego creamos una lista vacía db_usuarios dónde vamos a guardar los datos de los usuarios registrados.
+Creamos la clase Usuario, la cual hereda de BaseModel y definimos los campos de usuario y edad. 
+
+Definimos un endpoint post para registrar un usuario nuevo, que recibe un objeto usuario en el cuerpo de la solicitud y lo válida utilizando Pydantic.
+Esta función, registrar_usuario,  primero recorre la lista de usuarios existentes en la base de datos para verificar si el nombre del usuario nuevo que se intenta registrar ya existe,
+ y si es así lanza una excepción de http 400 con un mensaje de detalle indicando que el nombre de usuario ya existe. En caso de que no exista ya en nuestra base de datos convierte los datos validados en un diccionario, 
+ y se genera un número de ID incremental basado en la cantidad actual de usuarios en la lista, guarda el nuevo usuario en la lista y retorna el mensaje de éxito. 
+
+Luego creamos un endpoint para buscar un usuario mediante su ID y filtrar por categoría.
+La función obtener_usuario, recorre la base de datos verificando si el ID de usuario es igual al parámetro user_id,  si es así retorna el usuario y la categoría.
+ En caso de que no se haya encontrado arroja el error httpexcepción 404 "usuario no encontrado".
+
+
+En el archivo productos, creamos un router para productos con un prefijo "/ products ". 
+Creamos la clase Producto, con los parámetros de nombre y precio. 
+Creamos una endpoint para agregar un nuevo producto, protegido por un token de autentificación.
+Creamos un endpoint para listar los productos, también protegido por el token de autentificación.
+
+Luego en el archivo main, creamos una instancia de FastApi para la creación de la aplicación, integramos los routers de usuarios y productos. 
+Definimos un endpoint para verificar que la api esté funcionando correctamente, con la función robot. La cual se va a ejecutar cuando se acceda al endpoint raíz.
+
+Para subir los archivos al repositorio, creamos un repositorio en GITHUB, copiamos la url del repositorio (git@github.com:AyelenCarron/Trabajo-Pr-ctico-1-FastAPI-Annotated-y-Modularizaci-n.git)
+en la terminal nos posicionamos en la carpeta donde queremos clonar el repositorio y ejecutamos
+git clone git@github.com:AyelenCarron/Trabajo-Pr-ctico-1-FastAPI-Annotated-y-Modularizaci-n.git
+
+Creamos una rama y nos movemos a ella con git checkout -b feature-nombre-de-rama y ejecutamos un git status para ver las carpetas modificadas y con git add . preparamos los cambios, 
+verificacmos que .gitignore este correctamente ignorando los archivos .venv.
+Si esta todo bien ejecutamos git commit -m "Descripción del commit" y subimos los cambios con git 	push origin feature-nombre-de-rama.
+Con git checkout main, volvemos a la rama main. Ejecutamos git 	merge feature-nombre-de-rama juntamos los archivos y cambios. Y con git push origin main subimos los cambios a GitHub. 
+
+Finalmente con git 	branch -d feature-nombre-de-rama borramos la rama local y con git 	push origin --delete feature-nombre-de-rama borramos la rama en el servidor de GitHub.
+
